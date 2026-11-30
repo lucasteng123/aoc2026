@@ -1,0 +1,17 @@
+import Testing
+import AoCKit
+@testable import aoc
+
+@Suite struct Day__N__Tests {
+    let example = Input("""
+
+    """)
+
+    @Test func part1() {
+        #expect("\(Day__N__.part1(example))" == "")
+    }
+
+    @Test func part2() {
+        #expect("\(Day__N__.part2(example))" == "")
+    }
+}

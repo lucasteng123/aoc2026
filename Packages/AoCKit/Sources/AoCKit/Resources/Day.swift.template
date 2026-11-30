@@ -1,0 +1,11 @@
+import AoCKit
+
+enum Day__N__: Day {
+    static func part1(_ input: Input) -> any CustomStringConvertible {
+        0
+    }
+
+    static func part2(_ input: Input) -> any CustomStringConvertible {
+        0
+    }
+}

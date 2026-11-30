@@ -1,0 +1,9 @@
+.build/
+.swiftpm/
+.env
+Inputs/
+.DS_Store
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+xcuserdata/
+Packages/AoCKit/.build/
