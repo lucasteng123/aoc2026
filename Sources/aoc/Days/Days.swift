@@ -1,6 +1,7 @@
 import AoCKit
 
 private let registered: [(Int, any Day.Type)] = [
+    (1, Day1.self),
     // aoc:register
 ]
 
