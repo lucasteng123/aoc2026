@@ -9,6 +9,10 @@ public struct Input: Sendable {
         string.split(separator: separator, omittingEmptySubsequences: omittingEmptySubsequences).map(String.init)
     }
 
+    public func lines<T: LosslessStringConvertible>(as type: T.Type, separator: Character = "\n") -> [T] {
+        lines(separator: separator).compactMap { T($0) }
+    }
+
     public var numberGrid: [[Int]] {
         lines().map { $0.split(whereSeparator: \.isWhitespace).compactMap { Int($0) } }
     }
