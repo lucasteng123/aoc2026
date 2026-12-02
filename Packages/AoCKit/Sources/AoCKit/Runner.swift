@@ -21,8 +21,11 @@ public struct Runner: Sendable {
     public func runAll() async -> [(day: Int, result: Result<DayResult, Error>)] {
         var outcomes: [(day: Int, result: Result<DayResult, Error>)] = []
         for day in days.keys.sorted() {
-            do { outcomes.append((day, .success(try await run(day: day)))) }
-            catch { outcomes.append((day, .failure(error))) }
+            do {
+                outcomes.append((day, .success(try await run(day: day))))
+            } catch {
+                outcomes.append((day, .failure(error)))
+            }
         }
         return outcomes
     }

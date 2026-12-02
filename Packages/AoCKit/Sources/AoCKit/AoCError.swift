@@ -22,7 +22,8 @@ public enum AoCError: Error, CustomStringConvertible {
         case .dayNotRegistered(let day): "Day \(day) is not registered. Run `swift run aoc new \(day)`."
         case .template(let name): "Could not read template \(name)."
         case .registryMarkerMissing: "Marker `// aoc:register` not found in Days.swift."
-        case .invalidDay(let day): "invalid day \(day) (expected \(AoC.validDays.lowerBound)-\(AoC.validDays.upperBound))"
+        case .invalidDay(let day):
+            "invalid day \(day) (expected \(AoC.validDays.lowerBound)-\(AoC.validDays.upperBound))"
         case .invalidDayText(let text): "invalid day '\(text)'"
         }
     }

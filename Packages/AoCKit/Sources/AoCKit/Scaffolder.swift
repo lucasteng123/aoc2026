@@ -29,7 +29,9 @@ public struct Scaffolder: Sendable {
         if needsRegistration, !registryText.contains(Self.marker) { throw AoCError.registryMarkerMissing }
 
         var created = try createIfMissing("Sources/aoc/Days/Day\(day).swift", template: "Day.swift.template", day: day)
-        created = try createIfMissing("Tests/AoCTests/Day\(day)Tests.swift", template: "DayTests.swift.template", day: day) || created
+        created = try createIfMissing(
+            "Tests/AoCTests/Day\(day)Tests.swift", template: "DayTests.swift.template", day: day
+        ) || created
 
         if needsRegistration {
             let updated = registryText.replacingOccurrences(of: Self.marker, with: "\(entry),\n    \(Self.marker)")
@@ -55,8 +57,9 @@ public struct Scaffolder: Sendable {
     }
 
     private func render(_ template: String, day: Int) throws -> String {
+        let resource = template.replacingOccurrences(of: ".template", with: "")
         guard
-            let url = Bundle.module.url(forResource: template.replacingOccurrences(of: ".template", with: ""), withExtension: "template"),
+            let url = Bundle.module.url(forResource: resource, withExtension: "template"),
             let text = try? String(contentsOf: url, encoding: .utf8)
         else { throw AoCError.template(template) }
         return text.replacingOccurrences(of: "__N__", with: "\(day)")

@@ -1,6 +1,6 @@
-import Testing
-import AoCKit
 @testable import aoc
+import AoCKit
+import Testing
 
 @Suite struct Day1Tests {
     let example = Input("""

@@ -20,13 +20,17 @@ public struct InputLoader: Sendable {
         }
 
         guard let session = config.session else { throw AoCError.missingSession }
+        // swiftlint:disable:next force_unwrapping
         var request = URLRequest(url: URL(string: "https://adventofcode.com/\(config.year)/day/\(day)/input")!)
         request.setValue("session=\(session)", forHTTPHeaderField: "Cookie")
         request.setValue("aoc2026-swift-runner", forHTTPHeaderField: "User-Agent")
 
         let data: Data, response: URLResponse
-        do { (data, response) = try await URLSession.shared.data(for: request) }
-        catch { throw AoCError.network(error.localizedDescription) }
+        do {
+            (data, response) = try await URLSession.shared.data(for: request)
+        } catch {
+            throw AoCError.network(error.localizedDescription)
+        }
 
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         switch status {
@@ -36,8 +40,12 @@ public struct InputLoader: Sendable {
         default: throw AoCError.httpStatus(status)
         }
 
-        try FileManager.default.createDirectory(at: cache.deletingLastPathComponent(), withIntermediateDirectories: true)
+        guard let text = String(bytes: data, encoding: .utf8) else {
+            throw AoCError.network("Input for day \(day) is not valid UTF-8")
+        }
+        let folder = cache.deletingLastPathComponent()
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         try data.write(to: cache, options: .atomic)
-        return Input(String(decoding: data, as: UTF8.self))
+        return Input(text)
     }
 }
