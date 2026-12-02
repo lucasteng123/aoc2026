@@ -7,6 +7,9 @@ Part 1 I got to O(n) time and O(1) memory. The `.lazy` is great for that as it d
 
 Part 2 as written we are at O(n) and O(n). With the below it could go to O(1) / O(1) but would require assumptions about the input. 
 
-For part 2 as mentioned before, if your input contains every letter you can just do this greedy order from below:
 
-Greedy order: use up red, then step backwards round the cycle (v, b, g, y, o). Every step costs 6 except the jump into each new colour, which loses one per position skipped. Total loss = how far back the last colour is, so any input containing 'o' gives 6n - 5. Two of the examples have no 'o', so this builds the greedy order and measures it instead.
+
+Greedy order: 
+> 6n-5
+
+If the input containes an `O` you can get the correct answer with the above formula. The 6n (where n is the amount of characters in the input) counts the maximum you could get, then the -5 will account for the losses as you are stepping backwards through the order. The order will always be optimal at r, then the remaining colours in reverse order. each step to a new colour loses 1 from the first occurence of that letter. 
