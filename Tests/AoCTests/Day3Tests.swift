@@ -79,7 +79,7 @@ import Testing
 
     @Test(arguments: examples)
     func part1(map: String, squares: Int) {
-        #expect("\(Day3.part1(Input(map)))" == "\(squares)")
+        #expect("\(Day3.part1(Day3.parseInput(Input(map))))" == "\(squares)")
     }
 
     static let rotatedExamples: [(map: String, squares: Int)] = [
@@ -151,6 +151,6 @@ import Testing
 
     @Test(arguments: rotatedExamples)
     func part2(map: String, squares: Int) {
-        #expect("\(Day3.part2(Input(map)))" == "\(squares)")
+        #expect("\(Day3.part2(Day3.parseInput(Input(map))))" == "\(squares)")
     }
 }

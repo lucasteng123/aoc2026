@@ -39,8 +39,11 @@ enum Day3: Day {
         }
     }
 
-    static func part1(_ input: Input) -> any CustomStringConvertible {
-        let grid = TreeGrid(input)
+    static func parseInput(_ input: Input) -> TreeGrid {
+        TreeGrid(input)
+    }
+
+    static func part1(_ grid: TreeGrid) -> any CustomStringConvertible {
         let rows = Dictionary(grouping: grid.trees, by: \.y).values
 
         var squareCount = 0
@@ -58,8 +61,7 @@ enum Day3: Day {
         return squareCount
     }
 
-    static func part2(_ input: Input) -> any CustomStringConvertible {
-        let grid = TreeGrid(input)
+    static func part2(_ grid: TreeGrid) -> any CustomStringConvertible {
         let trees = grid.trees
 
         var squareCount = 0

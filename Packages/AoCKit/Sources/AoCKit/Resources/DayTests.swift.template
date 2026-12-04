@@ -8,10 +8,10 @@ import AoCKit
     """)
 
     @Test func part1() {
-        #expect("\(Day__N__.part1(example))" == "")
+        #expect("\(Day__N__.part1(Day__N__.parseInput(example)))" == "")
     }
 
     @Test func part2() {
-        #expect("\(Day__N__.part2(example))" == "")
+        #expect("\(Day__N__.part2(Day__N__.parseInput(example)))" == "")
     }
 }

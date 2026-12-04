@@ -11,11 +11,18 @@ public struct Runner: Sendable {
         guard AoC.validDays.contains(day) else { throw AoCError.invalidDay(day) }
         guard let type = days[day] else { throw AoCError.dayNotRegistered(day) }
         let input = try await loader.load(day: day)
+        return solve(type, day: day, input: input)
+    }
+
+    private func solve<D: Day>(_ type: D.Type, day: Int, input: Input) -> DayResult {
         let clock = ContinuousClock()
+        var parsed: D.Parsed?
+        let parseDuration = clock.measure { parsed = type.parseInput(input) }
+        guard let parsed else { preconditionFailure("parse did not run") }
         var part1 = "", part2 = ""
-        let d1 = clock.measure { part1 = type.part1(input).description }
-        let d2 = clock.measure { part2 = type.part2(input).description }
-        return DayResult(day: day, part1: part1, part2: part2, part1Duration: d1, part2Duration: d2)
+        let d1 = clock.measure { part1 = type.part1(parsed).description }
+        let d2 = clock.measure { part2 = type.part2(parsed).description }
+        return DayResult(day: day, part1: part1, part2: part2, part1Duration: parseDuration + d1, part2Duration: d2)
     }
 
     public func runAll() async -> [(day: Int, result: Result<DayResult, Error>)] {

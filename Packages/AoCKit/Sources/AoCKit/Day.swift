@@ -1,4 +1,11 @@
 public protocol Day: Sendable {
-    static func part1(_ input: Input) -> any CustomStringConvertible
-    static func part2(_ input: Input) -> any CustomStringConvertible
+    associatedtype Parsed = Input
+
+    static func parseInput(_ input: Input) -> Parsed
+    static func part1(_ input: Parsed) -> any CustomStringConvertible
+    static func part2(_ input: Parsed) -> any CustomStringConvertible
+}
+
+public extension Day where Parsed == Input {
+    static func parseInput(_ input: Input) -> Input { input }
 }
